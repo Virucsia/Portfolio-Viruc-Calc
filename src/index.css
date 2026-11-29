@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0F071A;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Root viewport container with 100vh fallback, 100dvh dynamic height, and scroll fallback below min size */
+.calc-root {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* All-around safe-area container */
+.ios-safe-container {
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(6px, 1.2dvh, 16px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(6px, 1.2dvh, 16px));
+  padding-left: calc(env(safe-area-inset-left, 0px) + clamp(10px, 2vw, 24px));
+  padding-right: calc(env(safe-area-inset-right, 0px) + clamp(10px, 2vw, 24px));
+}
+
+.calc-shell {
+  width: 100%;
+  height: 100%;
+  min-width: 300px;
+  min-height: 480px;
+  max-width: min(100%, clamp(380px, 58dvh, 580px));
+  max-height: max(100%, 480px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.1dvh, 14px);
+}
+
+.calc-shell.is-scientific {
+  min-height: 580px;
+}
+
+.calc-header {
+  height: clamp(36px, 5.2dvh, 52px);
+  flex-shrink: 0;
+}
+
+.calc-display-section {
+  flex: 0 1 clamp(88px, 21dvh, 210px);
+  min-height: 82px;
+  padding-bottom: clamp(6px, 1.2dvh, 16px);
+}
+
+.calc-expression-line {
+  font-size: clamp(14px, min(3.8vw, 2.4dvh), 26px);
+  min-height: clamp(20px, 3.2dvh, 34px);
+  margin-bottom: clamp(2px, 0.5dvh, 6px);
+}
+
+/* Portrait Primary Readout Proportional Scaling */
+.calc-primary-readout {
+  font-size: clamp(46px, min(19vw, 10dvh), 108px);
+  line-height: 1.05;
+}
+
+.calc-primary-readout.is-len-md {
+  font-size: clamp(38px, min(15.5vw, 8.6dvh), 88px);
+}
+
+.calc-primary-readout.is-len-lg {
+  font-size: clamp(32px, min(12.8vw, 7.2dvh), 74px);
+}
+
+.calc-primary-readout.is-len-xl {
+  font-size: clamp(26px, min(10.5vw, 6dvh), 60px);
+}
+
+.calc-primary-readout.is-len-xxl {
+  font-size: clamp(22px, min(8.6vw, 5dvh), 48px);
+}
+
+.calc-primary-readout.is-len-max {
+  font-size: clamp(19px, min(7.2vw, 4.2dvh), 40px);
+}
+
+.calc-primary-readout.is-sci {
+  font-size: clamp(38px, min(14.5vw, 8dvh), 86px);
+}
+
+.calc-primary-readout.is-sci.is-len-md {
+  font-size: clamp(32px, min(12vw, 6.8dvh), 70px);
+}
+
+.calc-primary-readout.is-sci.is-len-lg {
+  font-size: clamp(26px, min(9.5vw, 5.4dvh), 54px);
+}
+
+.calc-primary-readout.is-sci.is-len-xl,
+.calc-primary-readout.is-sci.is-len-xxl,
+.calc-primary-readout.is-sci.is-len-max {
+  font-size: clamp(20px, min(7.4vw, 4.3dvh), 42px);
+}
+
+.calc-keypad-layout {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3dvh, 16px);
+}
+
+.calc-sci-grid {
+  flex: 0.42 1 0%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1dvh, 14px);
+}
+
+.calc-sci-grid.is-hidden-portrait {
+  display: none;
+}
+
+.calc-std-grid {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 1.2dvh, 16px);
+}
+
+.calc-btn {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: clamp(20px, 4dvh, 9999px);
+  font-size: clamp(22px, min(7.5vw, 4.2dvh), 42px);
+  font-weight: 400;
+}
+
+.calc-btn--operator {
+  font-weight: 500;
+}
+
+.calc-btn--function {
+  font-size: clamp(18px, min(6vw, 3.4dvh), 34px);
+}
+
+.calc-btn--scientific {
+  border-radius: clamp(14px, 2.4dvh, 28px);
+  font-size: clamp(14px, min(4.2vw, 2.3dvh), 24px);
+}
+
+.calc-btn--compact {
+  font-size: clamp(19px, min(6.2vw, 3.4dvh), 34px);
+}
+
+.calc-btn--compact.calc-btn--function {
+  font-size: clamp(16px, min(5vw, 2.8dvh), 28px);
+}
+
+/* Landscape Layout: Unified horizontal grid scaling smoothly from iPhone 13 landscape to large desktop windows */
+@media (orientation: landscape) {
+  .calc-shell,
+  .calc-shell.is-scientific {
+    min-width: 520px;
+    min-height: 330px;
+    max-width: min(100%, clamp(844px, 148dvh, 1280px));
+    max-height: max(100%, 330px);
+    gap: clamp(4px, 0.9dvh, 12px);
+  }
+
+  .calc-header {
+    height: clamp(32px, 5dvh, 48px);
+  }
+
+  .calc-sci-toggle {
+    display: none !important;
+  }
+
+  .calc-display-section {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding-top: clamp(2px, 0.6dvh, 10px);
+    padding-bottom: clamp(4px, 1.4dvh, 18px);
+  }
+
+  .calc-expression-line {
+    font-size: clamp(12px, 2.4dvh, 24px);
+    min-height: clamp(16px, 3dvh, 32px);
+    margin-bottom: clamp(1px, 0.3dvh, 4px);
+  }
+
+  .calc-primary-readout,
+  .calc-primary-readout.is-sci {
+    font-size: clamp(26px, min(9.8dvh, 7vw), 84px);
+    line-height: 1.05;
+  }
+
+  .calc-primary-readout.is-len-md,
+  .calc-primary-readout.is-sci.is-len-md {
+    font-size: clamp(24px, min(8.8dvh, 6.2vw), 72px);
+  }
+
+  .calc-primary-readout.is-len-lg,
+  .calc-primary-readout.is-sci.is-len-lg {
+    font-size: clamp(21px, min(7.8dvh, 5.4vw), 60px);
+  }
+
+  .calc-primary-readout.is-len-xl,
+  .calc-primary-readout.is-len-xxl,
+  .calc-primary-readout.is-len-max,
+  .calc-primary-readout.is-sci.is-len-xl,
+  .calc-primary-readout.is-sci.is-len-xxl,
+  .calc-primary-readout.is-sci.is-len-max {
+    font-size: clamp(18px, min(6.6dvh, 4.5vw), 48px);
+  }
+
+  .calc-keypad-layout {
+    flex: 1 1 0%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 3fr 4fr;
+    gap: clamp(8px, 1.6vw, 22px);
+    align-items: stretch;
+  }
+
+  .calc-sci-grid,
+  .calc-sci-grid.is-hidden-portrait {
+    flex: initial;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, min(1.2dvh, 1vw), 14px);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .calc-std-grid {
+    flex: initial;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: clamp(6px, min(1.2dvh, 1vw), 14px);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .calc-btn {
+    border-radius: clamp(12px, 2dvh, 22px);
+    aspect-ratio: auto;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    font-size: clamp(15px, min(4.6dvh, 2.8vw), 36px);
+  }
+
+  .calc-btn--scientific {
+    border-radius: clamp(12px, 2dvh, 22px);
+    font-size: clamp(13px, min(3.8dvh, 2.2vw), 26px);
+  }
+
+  .calc-btn--function {
+    font-size: clamp(14px, min(4.2dvh, 2.5vw), 32px);
+  }
+
+  .calc-btn--compact {
+    font-size: clamp(15px, min(4.6dvh, 2.8vw), 36px);
+  }
+
+  .calc-btn--compact.calc-btn--function {
+    font-size: clamp(14px, min(4.2dvh, 2.5vw), 32px);
+  }
+}
+
+/* Tabular numerals for stable digit alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar for history tape on desktop/iOS */
+.history-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.history-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.history-scroll::-webkit-scrollbar-thumb {
+  background: #3F2A68;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

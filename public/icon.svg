@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="purpleAccentTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#7E22CE" />
+    </linearGradient>
+    <linearGradient id="plumTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B2366" />
+      <stop offset="100%" stop-color="#281845" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0A0412" />
+  <!-- Top-left: Royal Plum (+) -->
+  <rect x="64" y="64" width="176" height="176" rx="44" fill="url(#plumTile)" />
+  <!-- Top-right: Deep Plum (-) -->
+  <rect x="272" y="64" width="176" height="176" rx="44" fill="#1C1030" />
+  <!-- Bottom-left: Deep Plum (x) -->
+  <rect x="64" y="272" width="176" height="176" rx="44" fill="#1C1030" />
+  <!-- Bottom-right: Vibrant Purple (÷) -->
+  <rect x="272" y="272" width="176" height="176" rx="44" fill="url(#purpleAccentTile)" />
+
+  <!-- + -->
+  <path d="M152 114v76M114 152h76" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" />
+  <!-- - -->
+  <path d="M322 152h76" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" />
+  <!-- x -->
+  <path d="M124 332l56 56M180 332l-56 56" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" />
+  <!-- ÷ -->
+  <path d="M322 360h76" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" />
+  <circle cx="360" cy="322" r="13" fill="#FFFFFF" />
+  <circle cx="360" cy="398" r="13" fill="#FFFFFF" />
+</svg>
